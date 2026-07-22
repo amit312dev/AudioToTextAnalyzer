@@ -16,7 +16,7 @@ AudioToTextAnalyzer Studio is a high-performance, enterprise-grade, **100% secur
 
 ### Prerequisites
 - Windows 10 / 11 (64-bit)
-- Visual Studio 2022 with **.NET 8.0 SDK** workload installed.
+- Visual Studio 2026 with **.NET 8.0 SDK** workload installed.
 
 ### Crucial Step: Downloading the Offline AI Voice Model 🧠
 Because this application runs completely offline, the core AI weights are not pushed to Git due to large file constraints. You **MUST** download and place the model manually before launching the application:
