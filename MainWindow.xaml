@@ -9,27 +9,67 @@
         KeyDown="Window_KeyDown">
 
     <Window.Resources>
-        <!-- Standard Dark Theme Button Style -->
+        <!-- Standard Dark Theme Button Style with Soft Hover Effect -->
         <Style x:Key="StudioButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#1E2024"/>
             <Setter Property="Foreground" Value="#E2E8F0"/>
             <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="Padding" Value="20,16"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="BorderBrush" Value="#2D3139"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Style.Resources>
-                <Style TargetType="Border">
-                    <Setter Property="CornerRadius" Value="6"/>
-                </Style>
-            </Style.Resources>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <!-- Custom border template to control background animations -->
+                        <Border x:Name="border" Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <!-- FIX: Smooth and subtle dark-gray highlight when mouse is hovered -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#2A2D35"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#3D424E"/>
+                            </Trigger>
+                            <!-- Visual feed when the button is actively pressed -->
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#15171A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
-        <!-- Accent Blue Action Button -->
+        <!-- Accent Blue Action Button with Soft Hover Effect -->
         <Style x:Key="PrimaryActionStyle" TargetType="Button" BasedOn="{StaticResource StudioButtonStyle}">
             <Setter Property="Background" Value="#2563EB"/>
             <Setter Property="BorderBrush" Value="#3B82F6"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <!-- FIX: Smooth and subtle bright-blue highlight when hovered -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#3B82F6"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1D4ED8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
     </Window.Resources>
 
@@ -51,7 +91,7 @@
 
         <!-- Header -->
         <StackPanel Grid.Row="0" Margin="0,0,0,20">
-            <TextBlock Text="AUDIOTEXTANALYZER™ STUDIO" FontSize="20" FontWeight="Bold" Foreground="#FFFFFF"/>
+            <TextBlock Text="AUDIO TO TEXT ANALYZER" FontSize="20" FontWeight="Bold" Foreground="#FFFFFF"/>
             <TextBlock Text="Secure Offline Speech Recognition Infrastructure • Local Compute" FontSize="11" Foreground="#64748B" Margin="0,4,0,0"/>
         </StackPanel>
 
@@ -129,17 +169,17 @@
 
         <!-- Lower Actions Button Bar Layout -->
         <Grid Grid.Row="4" Margin="0,20,0,0">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                <Button x:Name="BtnConvert" Content="Analyze &amp; Convert" Style="{StaticResource PrimaryActionStyle}" Click="OnConvertClick" Width="160" Margin="0,0,10,0"/>
-                <Button x:Name="BtnClear" Content="Clear Content" Style="{StaticResource StudioButtonStyle}" Click="OnClearClick" Width="130"/>
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="📋 Copy Content" Style="{StaticResource StudioButtonStyle}" Click="OnCopyClick" Margin="0,0,8,0"/>
-                <Button Content="📥 Export CSV" Style="{StaticResource StudioButtonStyle}" Click="OnExportCsvClick" Margin="0,0,8,0"/>
-                <Button Content="📄 Export TXT" Style="{StaticResource StudioButtonStyle}" Click="OnExportTxtClick" Margin="0,0,8,0"/>
-                <Button Content="🎬 Export Subtitles (.SRT)" Style="{StaticResource StudioButtonStyle}" Click="OnExportSrtClick"/>
+            <!-- Unified Button Bar with equal 12px horizontal margin between every single button -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="BtnConvert" Content="Analyze &amp; Convert" Style="{StaticResource PrimaryActionStyle}" Click="OnConvertClick" Width="150" Margin="0,0,12,0"/>
+                <Button x:Name="BtnClear" Content="Clear Content" Style="{StaticResource StudioButtonStyle}" Click="OnClearClick" Width="120" Margin="0,0,12,0"/>
+                <Button Content="📋 Copy Content" Style="{StaticResource StudioButtonStyle}" Click="OnCopyClick" Width="130" Margin="0,0,12,0"/>
+                <Button Content="📥 Export CSV" Style="{StaticResource StudioButtonStyle}" Click="OnExportCsvClick" Width="120" Margin="0,0,12,0"/>
+                <Button Content="📄 Export TXT" Style="{StaticResource StudioButtonStyle}" Click="OnExportTxtClick" Width="120" Margin="0,0,12,0"/>
+                <Button Content="🎬 Export Subtitles (.SRT)" Style="{StaticResource StudioButtonStyle}" Click="OnExportSrtClick" Width="180"/>
             </StackPanel>
         </Grid>
+
 
         <!-- Footer -->
         <StatusBar Grid.Row="5" Background="Transparent" Margin="0,15,0,0" Padding="0">
