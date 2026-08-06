@@ -17,9 +17,26 @@ namespace AudioToTextAnalyzer
     public partial class MainWindow : Window
     {
         private string selectedFilePath = string.Empty;
-        private readonly string modelPath = "ggml-small-q5_1.bin";
+       // private readonly string modelPath = "ggml-small-q5_1.bin";
         private readonly List<WhisperSegmentData> transcribedSegments = new List<WhisperSegmentData>();
         private DispatcherTimer mediaTimer = null!;
+
+        private string ModelPath
+{
+    get
+    {
+        // 1. Target the preferred optimal language model next to the active .exe context
+        string preferredPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ggml-small-q5_1.bin");
+        if (System.IO.File.Exists(preferredPath)) return preferredPath;
+
+        // 2. FAILSAFE TRIGGER: Scan the local environment directories for any alternate 'ggml-*.bin' file
+        string[] matchingFiles = System.IO.Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory, "ggml-*.bin");
+        if (matchingFiles.Length > 0) return matchingFiles[0]; // Intercept execution crash and map the alternative model dynamically
+
+        // 3. ABSOLUTE STANDBY: Default back to the core path string to let the pipeline handle structural exceptions gracefully
+        return preferredPath;
+    }
+}
 
         public MainWindow()
         {
@@ -138,7 +155,7 @@ namespace AudioToTextAnalyzer
 
         private async Task<string> ProcessAudioWithSubtitlesAsync(string wavPath)
         {
-            using var whisperFactory = WhisperFactory.FromPath(modelPath);
+            using var whisperFactory = WhisperFactory.FromPath(ModelPath);
             var builder = whisperFactory.CreateBuilder();
 
             int selectedIndex = 0;
@@ -350,4 +367,3 @@ namespace AudioToTextAnalyzer
         public string Text { get; set; } = string.Empty;
     }
 }
-
