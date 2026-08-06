@@ -6,6 +6,10 @@
 *.suo
 *.userosscache
 *.sln.docstates
+!LocalPackages/
+!*.nupkg
+!nuget.config
+
 
 # Ignore heavy offline AI weights file specifically
 *.bin
